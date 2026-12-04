@@ -1,231 +1,236 @@
-# EXP NO: 6 - C PROGRAM TO PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
+# EXP NO: 11 - C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY
 
 ## Aim
-To write a C program to print the lowercase English word corresponding to a number.
+To write a C program to display stack elements using an array.
 
 ## Algorithm
-1. Start.
-2. Declare an integer variable n and read its value.
-3. Use a switch statement on n:
-   - Case 1: print "one"
-   - Case 2: print "two"
-   - ...
-   - Case 9: print "nine"
-   - Default: print "Greater than 9"
-4. Stop.
-
-## Program
-```c
-#include <stdio.h>
-int main() {
-    int n;
-    scanf("%d", &n);
-    switch (n) {
-        case 1: printf("one"); break;
-        case 2: printf("two"); break;
-        case 3: printf("three"); break;
-        case 4: printf("four"); break;
-        case 5: printf("five"); break;
-        case 6: printf("six"); break;
-        case 7: printf("seven"); break;
-        case 8: printf("eight"); break;
-        case 9: printf("nine"); break;
-        default: printf("Greater than 9");
-    }
-}
-```
-
-## Output
-
-<img width="1917" height="552" alt="image" src="https://github.com/user-attachments/assets/cad6ccb5-d2e7-4c54-99a8-cb0e924aa750" />
-
-
-## Result
-Thus, the program is verified successfully.
-
----
-
-# EXP NO: 7 - C PROGRAM TO PRINT TEN SPACE-SEPARATED INTEGERS IN A SINGLE LINE DENOTING THE FREQUENCY OF EACH DIGIT FROM 0 TO 9
-
-## Aim
-To write a C program to print ten space-separated integers in a single line denoting the frequency of each digit from 0 to 9.
-
-## Algorithm
-1. Start.
-2. Declare a char array a[50] and read the string.
-3. Run an outer loop for each digit from '0' to '9'.
-4. Initialize counter c to 0.
-5. For each character in the string, increment c if it matches the current digit.
-6. Print c followed by a space, then move to the next digit.
+1. Include the necessary header files.
+2. Declare the global variables: the stack array and top.
+3. Define the display function.
+4. In main, initialize the stack and set top to -1.
+5. Perform stack operations (push, pop, etc.).
+6. Use the display function to show the contents of the stack.
 7. Stop.
 
 ## Program
 ```c
 #include <stdio.h>
-int main() {
-    char a[50];
-    scanf("%s", a);
-    for (char d = '0'; d <= '9'; d++) {
-        int c = 0;
-        for (int i = 0; a[i]; i++)
-            if (a[i] == d) c++;
-        printf("%d ", c);
+#define MAX 5
+
+int stack[MAX], top = -1;
+
+void display() {
+    if (top == -1) {
+        printf("Stack is empty\n");
+        return;
     }
+    printf("Stack elements:\n");
+    for (int i = top; i >= 0; i--)
+        printf("%d\n", stack[i]);
+}
+
+int main() {
+    stack[++top] = 10;
+    stack[++top] = 20;
+    stack[++top] = 30;
+    display();
 }
 ```
 
 ## Output
 
-<img width="1917" height="386" alt="image" src="https://github.com/user-attachments/assets/324e4f55-8ca2-4e4c-abdf-f3f3e6d6f8a7" />
-
-
-
-## Result
-Thus, the program is verified successfully.
-
----
-
-# EXP NO: 8 - C PROGRAM TO PRINT ALL OF ITS PERMUTATIONS IN STRICT LEXICOGRAPHICAL ORDER
-
-## Aim
-To write a C program to print all permutations of a set of strings in strict lexicographical order.
-
-## Algorithm
-1. Start.
-2. Declare s (pointer to an array of strings) and n (number of strings).
-3. Memory allocation: dynamically allocate memory for s.
-4. Input: read n, then allocate memory for and read each string in s.
-5. Sort the strings in ascending order.
-6. Permutation generation loop: print the current arrangement, then generate the next lexicographic permutation; repeat until none remains.
-7. Memory deallocation: free each string in s, then free s.
-8. Stop.
-
-## Program
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-int cmp(const void *a, const void *b) { return strcmp(*(char **)a, *(char **)b); }
-
-int next(char **s, int n) {
-    int i = n - 2, j = n - 1;
-    while (i >= 0 && strcmp(s[i], s[i + 1]) >= 0) i--;
-    if (i < 0) return 0;
-    while (strcmp(s[i], s[j]) >= 0) j--;
-    char *t = s[i]; s[i] = s[j]; s[j] = t;
-    for (int a = i + 1, b = n - 1; a < b; a++, b--) { t = s[a]; s[a] = s[b]; s[b] = t; }
-    return 1;
-}
-
-int main() {
-    int n;
-    scanf("%d", &n);
-    char **s = malloc(n * sizeof(char *));
-    for (int i = 0; i < n; i++) {
-        s[i] = malloc(20);
-        scanf("%s", s[i]);
-    }
-    qsort(s, n, sizeof(char *), cmp);
-    do {
-        for (int i = 0; i < n; i++) printf("%s%c", s[i], i == n - 1 ? '\n' : ' ');
-    } while (next(s, n));
-    for (int i = 0; i < n; i++) free(s[i]);
-    free(s);
-}
-```
-
-## Output
-
-<img width="1912" height="527" alt="image" src="https://github.com/user-attachments/assets/72520a83-b41b-498a-900a-a4d9ca0240e5" />
-
+<img width="1917" height="595" alt="image" src="https://github.com/user-attachments/assets/de36ab0e-8622-47e0-80b5-fcc3caf4017e" />
 
 
 ## Result
-Thus, the program is verified successfully.
+Thus, the program to display stack elements using an array is verified successfully.
 
 ---
 
-# EXP NO: 9 - C PROGRAM TO PRINT A PATTERN OF NUMBERS FROM 1 TO N
+# EXP NO: 12 - PROGRAM TO PUSH THE GIVEN ELEMENT INTO A STACK USING ARRAY
 
 ## Aim
-To write a C program to print a square pattern of numbers from 1 to n, with n on the outer border and 1 at the center.
+To create a C program to push the given element into a stack using an array.
 
 ## Algorithm
-1. Start.
-2. Declare integer variables n, i, j, min.
-3. Read the value of n.
-4. Calculate the side length of the square matrix: len = 2 * n - 1.
-5. Matrix generation loop: for each i and j from 0 to len - 1:
-   - Calculate min as the minimum distance to the four borders.
-   - Print n - min.
-6. Print a new line after each row.
-7. Stop.
-
-## Program
-```c
-#include <stdio.h>
-int main() {
-    int n, len, min;
-    scanf("%d", &n);
-    len = 2 * n - 1;
-    for (int i = 0; i < len; i++) {
-        for (int j = 0; j < len; j++) {
-            min = i;
-            if (j < min) min = j;
-            if (len - 1 - i < min) min = len - 1 - i;
-            if (len - 1 - j < min) min = len - 1 - j;
-            printf("%d ", n - min);
-        }
-        printf("\n");
-    }
-}
-```
-
-## Output
-
-<img width="1917" height="515" alt="image" src="https://github.com/user-attachments/assets/2ce60aab-9960-4b35-b8ac-0ebe2324efa7" />
-
-
-## Result
-Thus, the program is verified successfully.
-
----
-
-# EXP NO: 10 - C PROGRAM TO FIND THE SQUARE OF A NUMBER USING A FUNCTION WITHOUT ARGUMENTS WITH RETURN TYPE
-
-## Aim
-To write a C program that calculates the square of a number using a function that takes no arguments but returns the square of the number.
-
-## Algorithm
-1. Start.
-2. Define a function square() with no parameters that returns an integer.
-3. Inside the function:
-   - Declare an integer variable to store the number.
-   - Ask the user to input a number.
-   - Calculate the square by multiplying the number by itself.
-   - Return the squared value.
-4. In the main function, call square() and display the result.
+1. Declare global variables for the stack size, top index and the stack itself.
+2. Define the push function to add a floating-point number to the stack.
+3. Initialize the stack size, top index and the stack.
+4. Call the push function as needed.
 5. Stop.
 
 ## Program
 ```c
 #include <stdio.h>
-int square() {
-    int n;
-    printf("Enter a number: ");
-    scanf("%d", &n);
-    return n * n;
+#define MAX 5
+
+float stack[MAX];
+int top = -1;
+
+void push(float x) {
+    if (top == MAX - 1) {
+        printf("Stack overflow\n");
+        return;
+    }
+    stack[++top] = x;
+    printf("%.2f pushed\n", x);
 }
+
 int main() {
-    printf("Square = %d", square());
+    push(1.5);
+    push(2.5);
+    push(3.5);
+    printf("Top element = %.2f\n", stack[top]);
 }
 ```
 
 ## Output
 
-<img width="1911" height="357" alt="image" src="https://github.com/user-attachments/assets/cce59eaa-8280-46b6-8cf5-8dd22d423179" />
+<img width="1913" height="498" alt="image" src="https://github.com/user-attachments/assets/ca8bf829-6a82-41cc-9c6f-537881d38e55" />
 
 
 ## Result
-Thus, the program is verified successfully.
+Thus, the program to push the given element into a stack using array is verified successfully.
+
+---
+
+# EXP NO: 13 - C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY
+
+## Aim
+To write a C program to display queue elements using an array.
+
+## Algorithm
+1. Declare global variables for the queue, rear, front and the loop counter.
+2. Define the display function to print the elements of the queue.
+3. Initialize the queue, rear and front.
+4. Call the display function and perform other queue operations as needed.
+5. Stop.
+
+## Program
+```c
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX] = {10, 20, 30};
+int front = 0, rear = 2;
+
+void display() {
+    if (front == -1) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    for (int i = front; i <= rear; i++)
+        printf("%d ", queue[i]);
+    printf("\n");
+}
+
+int main() {
+    display();
+}
+```
+
+## Output
+<img width="1915" height="626" alt="image" src="https://github.com/user-attachments/assets/d3969eaf-2e98-4e6f-9bd0-e2b786288be4" />
+
+
+## Result
+Thus, the program to display queue elements using array is verified successfully.
+
+---
+
+# EXP NO: 14 - C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY
+
+## Aim
+To write a C program to insert elements in a queue using an array.
+
+## Algorithm
+1. Declare global variables for the size, rear, front and the queue itself.
+2. Define the enqueue function to add a float to the queue.
+3. Initialize rear and front to -1 and set the size of the queue.
+4. Call the enqueue function as needed.
+5. Stop.
+
+## Program
+```c
+#include <stdio.h>
+#define MAX 5
+
+float queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue(float x) {
+    if (rear == MAX - 1) {
+        printf("Queue overflow\n");
+        return;
+    }
+    if (front == -1) front = 0;
+    queue[++rear] = x;
+    printf("%.2f inserted\n", x);
+}
+
+int main() {
+    enqueue(1.5);
+    enqueue(2.5);
+    enqueue(3.5);
+}
+```
+
+## Output
+
+<img width="1912" height="572" alt="image" src="https://github.com/user-attachments/assets/807c6013-f7b5-41dd-be98-b0e0fa46b3fd" />
+
+
+## Result
+Thus, the program to insert elements in queue using array is verified successfully.
+
+---
+
+# EXP NO: 15 - C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
+
+## Aim
+To create a function in C that deletes an element from a queue implemented using an array.
+
+## Algorithm
+1. Check if the queue is empty:
+   - If front is -1, print that the queue is empty and return.
+2. Delete the front element:
+   - Print the element at the front index.
+   - Increment front by 1.
+3. Check if the queue becomes empty after deletion:
+   - If front > rear, reset both front and rear to -1.
+4. End the function.
+
+## Program
+```c
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX] = {10, 20, 30};
+int front = 0, rear = 2;
+
+void dequeue() {
+    if (front == -1) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Deleted: %d\n", queue[front]);
+    front++;
+    if (front > rear)
+        front = rear = -1;
+}
+
+int main() {
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();
+}
+```
+
+## Output
+
+<img width="1917" height="497" alt="image" src="https://github.com/user-attachments/assets/f6eab476-fbe4-44d6-bcb6-8c85650289de" />
+
+## Result
+Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
